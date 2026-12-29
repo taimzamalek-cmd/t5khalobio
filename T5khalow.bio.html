@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تخيّل لو | حساباتنا</title>
+  <meta name="description" content="كل حساباتنا في مكان واحد — تابعونا على منصاتنا الرسمية: يوتيوب، تيك توك، وإنستغرام." />
+
+  <!-- خط Cairo العربي العصري -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            navyDeep: '#0a1122',
+            navyMid: '#0f1629',
+            brandYellow: '#facc15',
+            brandRed: '#ef4444',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* إعدادات أساسية للخط والخلفية الخارجية الداكنة */
+    html, body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at 80% 25%, #2b131d 0%, #0d1323 48%, #070b15 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* إضاءات محيطية داخل شاشة الهاتف مطابقة للموك أب */
+    .screen-bg {
+      background: linear-gradient(180deg, #0a1122 0%, #0f1629 52%, #0a1122 100%);
+    }
+    .ambient-top-right {
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.34) 0%, rgba(127, 29, 29, 0.16) 42%, transparent 72%);
+    }
+    .ambient-bottom-left {
+      background: radial-gradient(circle, rgba(190, 24, 93, 0.24) 0%, rgba(185, 28, 28, 0.18) 42%, transparent 72%);
+    }
+    .ambient-left-blue {
+      background: radial-gradient(circle, rgba(30, 58, 138, 0.22) 0%, rgba(15, 23, 42, 0.08) 48%, transparent 72%);
+    }
+
+    /* إطار الهاتف الذكي الواقعي (iPhone-style bezel) */
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 392px;
+      border-radius: 52px;
+      padding: 12px;
+      background: linear-gradient(145deg, #3d3e42 0%, #1c1d21 35%, #2d2e33 70%, #121316 100%);
+      box-shadow:
+        0 30px 75px -15px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.14) inset,
+        0 0 2px 1px rgba(0, 0, 0, 0.9);
+    }
+
+    /* شاشة الهاتف الداخلية */
+    .phone-screen {
+      position: relative;
+      border-radius: 40px;
+      overflow: hidden;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8) inset;
+    }
+
+    /* الأزرار الجانبية للهاتف */
+    .side-btn-left-1,
+    .side-btn-left-2,
+    .side-btn-left-3,
+    .side-btn-right {
+      position: absolute;
+      background: linear-gradient(90deg, #4b4d52, #232428);
+      border-radius: 2px;
+    }
+    .side-btn-left-1 { left: -3px; top: 118px; width: 3px; height: 28px; }
+    .side-btn-left-2 { left: -3px; top: 168px; width: 3px; height: 52px; }
+    .side-btn-left-3 { left: -3px; top: 232px; width: 3px; height: 52px; }
+    .side-btn-right  { right: -3px; top: 185px; width: 3px; height: 74px; }
+
+    /* النوتش العلوي */
+    .phone-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 158px;
+      height: 28px;
+      background: #080a0f;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .notch-speaker {
+      width: 46px;
+      height: 4px;
+      border-radius: 999px;
+      background: #1c202a;
+    }
+    .notch-camera {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, #2b4570 0%, #0b1120 65%);
+      border: 1px solid #1e293b;
+    }
+
+    /* تأثير الظهور التدريجي المتتابع */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .reveal {
+      opacity: 0;
+      animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.14s; }
+    .delay-3 { animation-delay: 0.22s; }
+    .delay-4 { animation-delay: 0.30s; }
+    .delay-5 { animation-delay: 0.38s; }
+    .delay-6 { animation-delay: 0.46s; }
+    .delay-7 { animation-delay: 0.54s; }
+
+    /* نبض ناعم للهالة الذهبية/الحمراء حول الشعار */
+    @keyframes ringGlow {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 0.96; transform: scale(1.04); }
+    }
+    .logo-halo {
+      animation: ringGlow 4.5s ease-in-out infinite;
+    }
+
+    /* الإطار الزجاجي المضيء المشترك لكل بطاقة */
+    .glow-card-wrap {
+      position: relative;
+      border-radius: 1.15rem;
+      padding: 1.5px;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glow-card-wrap:hover {
+      transform: translateY(-3px);
+    }
+    .glow-card-wrap:active {
+      transform: translateY(-1px) scale(0.988);
+    }
+
+    .glow-card-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.85rem 0.95rem;
+      border-radius: calc(1.15rem - 1.5px);
+      background: linear-gradient(145deg, rgba(19, 27, 48, 0.84) 0%, rgba(11, 17, 34, 0.8) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    /* لمعة عابرة لطيفة عند تمرير الماوس */
+    .glow-card-inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.08) 50%, transparent 80%);
+      transform: translateX(120%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .glow-card-wrap:hover .glow-card-inner::before {
+      transform: translateX(-120%);
+    }
+
+    /* 1. بطاقة يوتيوب — إطار نيون أحمر/مرجاني مضيء */
+    .card-youtube {
+      background: linear-gradient(135deg, #ff4b3e 0%, rgba(255, 75, 62, 0.42) 45%, #ff3b3b 100%);
+      box-shadow:
+        -4px -2px 18px -6px rgba(255, 75, 62, 0.72),
+        0 10px 26px -10px rgba(255, 59, 59, 0.5);
+    }
+    .card-youtube:hover {
+      box-shadow:
+        -4px -2px 24px -4px rgba(255, 75, 62, 0.9),
+        0 14px 34px -8px rgba(255, 59, 59, 0.68);
+    }
+
+    /* 2. بطاقة تيك توك — إطار متدرج سماوي #00f2ea ووردي #ff0050 */
+    .card-tiktok {
+      background: linear-gradient(125deg, #00f2ea 0%, rgba(0, 242, 234, 0.42) 38%, rgba(255, 0, 80, 0.42) 72%, #ff0050 100%);
+      box-shadow:
+        -6px 8px 24px -10px rgba(255, 0, 80, 0.45),
+        6px -2px 24px -10px rgba(0, 242, 234, 0.48);
+    }
+    .card-tiktok:hover {
+      box-shadow:
+        -8px 12px 32px -8px rgba(255, 0, 80, 0.62),
+        8px -2px 32px -8px rgba(0, 242, 234, 0.64);
+    }
+
+    /* 3. بطاقة إنستغرام — إطار متدرج بنفسجي/وردي/أصفر */
+    .card-instagram {
+      background: linear-gradient(125deg, #a855f7 0%, #ec4899 50%, #facc15 100%);
+      box-shadow:
+        -6px 8px 24px -10px rgba(250, 204, 21, 0.4),
+        6px -2px 24px -10px rgba(168, 85, 247, 0.46);
+    }
+    .card-instagram:hover {
+      box-shadow:
+        -8px 12px 32px -8px rgba(250, 204, 21, 0.58),
+        8px -2px 32px -8px rgba(168, 85, 247, 0.64);
+    }
+
+    /* حركة الأيقونة والسهم عند الـ Hover */
+    .glow-card-wrap .platform-icon {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glow-card-wrap:hover .platform-icon {
+      transform: scale(1.08);
+    }
+    .glow-card-wrap .arrow-icon {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glow-card-wrap:hover .arrow-icon {
+      transform: translateX(-4px);
+    }
+
+    /* تعديل تلقائي على الشاشات الصغيرة جداً */
+    @media (max-width: 420px) {
+      body {
+        padding: 0.75rem 0.5rem;
+      }
+      .phone-frame {
+        border-radius: 42px;
+        padding: 9px;
+      }
+      .phone-screen {
+        border-radius: 34px;
+        min-height: 700px;
+      }
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center px-3 py-6 sm:py-10 selection:bg-brandYellow/30 selection:text-white">
+
+  <!-- إطار الهاتف الذكي الواقعي -->
+  <div class="phone-frame">
+    <!-- الأزرار الجانبية -->
+    <div class="side-btn-left-1" aria-hidden="true"></div>
+    <div class="side-btn-left-2" aria-hidden="true"></div>
+    <div class="side-btn-left-3" aria-hidden="true"></div>
+    <div class="side-btn-right" aria-hidden="true"></div>
+
+    <!-- الشاشة الداخلية -->
+    <div class="phone-screen screen-bg">
+
+      <!-- الإضاءات الخلفية داخل الشاشة -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="ambient-top-right absolute -top-16 -right-16 w-72 h-72 rounded-full blur-2xl"></div>
+        <div class="ambient-bottom-left absolute -bottom-20 -left-16 w-72 h-72 rounded-full blur-2xl"></div>
+        <div class="ambient-left-blue absolute top-1/3 -left-20 w-64 h-64 rounded-full blur-3xl"></div>
+      </div>
+
+      <!-- النوتش العلوي -->
+      <div class="phone-notch" aria-hidden="true">
+        <div class="notch-speaker"></div>
+        <div class="notch-camera"></div>
+      </div>
+
+      <!-- شريط عنوان المتصفح takhalow.bio -->
+      <div class="relative z-20 flex items-center justify-center pt-9 pb-2.5 bg-white/[0.06] border-b border-white/[0.06] backdrop-blur-md">
+        <span dir="ltr" class="text-[12px] font-medium text-slate-200/90 tracking-wide">takhalow.bio</span>
+      </div>
+
+      <!-- محتوى الصفحة الرئيسي داخل الشاشة -->
+      <main class="relative z-10 flex-1 w-full px-5 pt-7 pb-6 flex flex-col items-center justify-between text-center">
+
+        <div class="w-full flex flex-col items-center">
+          <!-- 1. الشعار الدائري المتوهج + الشارة الصفراء المتداخلة -->
+          <header class="w-full flex flex-col items-center mb-6">
+            <div class="reveal delay-1 relative flex flex-col items-center mb-4">
+              <!-- الهالة المضيئة الذهبية والحمراء -->
+              <div
+                class="logo-halo absolute top-0 w-32 h-32 rounded-full bg-gradient-to-tr from-[#ef4444] via-[#facc15] to-[#f97316] blur-lg"
+                aria-hidden="true"
+              ></div>
+
+              <!-- الإطار الدائري الخارجي المتدرج -->
+              <div class="relative w-32 h-32 rounded-full p-[3px] bg-gradient-to-tr from-[#ef4444] via-[#facc15] to-[#f97316] shadow-2xl">
+                <div class="w-full h-full rounded-full overflow-hidden bg-navyDeep flex items-center justify-center">
+                  <img
+                    src="https://i.postimg.cc/P51dxGkV/Main.png"
+                    alt="شعار تخيّل لو"
+                    class="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+
+              <!-- الشارة الصفراء البارزة المتداخلة أسفل الإطار -->
+              <div class="relative z-10 -mt-5 px-7 py-1.5 rounded-xl bg-[#facc15] text-[#0a1122] font-black text-lg shadow-[0_6px_22px_rgba(250,204,21,0.45)] border border-yellow-200/70 select-none">
+                تخيّل لو
+              </div>
+            </div>
+
+            <!-- العنوان الرئيسي وأيقونة التوثيق -->
+            <h1 class="reveal delay-2 flex items-center justify-center gap-2 text-3xl font-black text-white tracking-tight mb-2">
+              <span>تخيّل لو</span>
+              <svg class="w-6 h-6 text-slate-300/90 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="حساب موثق">
+                <path d="M12 2l2.39 1.69 2.91-.19.99 2.75 2.55 1.43-.49 2.88 1.56 2.47-1.56 2.47.49 2.88-2.55 1.43-.99 2.75-2.91-.19L12 22l-2.39-1.69-2.91.19-.99-2.75-2.55-1.43.49-2.88L2.09 12l1.56-2.47-.49-2.88 2.55-1.43.99-2.75 2.91.19L12 2zm-1.08 13.71l5.66-5.66-1.41-1.41-4.25 4.24-2.12-2.12-1.41 1.41 3.53 3.54z"/>
+              </svg>
+            </h1>
+
+            <!-- الوصف القصير من سطرين -->
+            <p class="reveal delay-3 text-[13.5px] font-medium leading-relaxed text-slate-200/90">
+              <span class="text-[#facc15] font-bold">كل حساباتنا في مكان واحد</span> — تابعونا على<br />
+              منصاتنا الرسمية
+            </p>
+          </header>
+
+          <!-- 2. بطاقات منصات التواصل الاجتماعي الثلاث -->
+          <nav class="w-full flex flex-col gap-3.5" aria-label="روابط منصات التواصل الاجتماعي">
+
+            <!-- بطاقة يوتيوب (YouTube) -->
+            <a
+              href="https://www.youtube.com/@تخيل_لو-ث9غ"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="reveal delay-4 glow-card-wrap card-youtube group block w-full"
+            >
+              <div class="glow-card-inner gap-2.5 text-right">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="platform-icon w-11 h-11 rounded-xl bg-gradient-to-br from-[#ff3b3b] to-[#dc2626] shadow-[0_0_18px_rgba(255,59,59,0.5)] flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-[15.5px] font-extrabold text-white leading-tight truncate">
+                      يوتيوب | YouTube
+                    </span>
+                    <span class="text-[11.5px] font-medium text-slate-300/90 mt-0.5 truncate">
+                      اشترك في القناة وشاهد أحدث الفيديوهات
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center shrink-0 pl-0.5 text-[#ff4b3e]">
+                  <svg class="arrow-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5" />
+                    <path d="m12 19-7-7 7-7" />
+                  </svg>
+                  <span class="text-[10.5px] font-semibold text-slate-300 group-hover:text-white mt-0.5">انتقال</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- بطاقة تيك توك (TikTok) -->
+            <a
+              href="https://www.tiktok.com/@t5khalo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="reveal delay-5 glow-card-wrap card-tiktok group block w-full"
+            >
+              <div class="glow-card-inner gap-2.5 text-right">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="platform-icon w-11 h-11 rounded-xl bg-[#070a12] border border-[#00f2ea]/40 shadow-[0_0_16px_rgba(0,242,234,0.28)] flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-white drop-shadow-[1.5px_1.5px_0_#ff0050]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-[15.5px] font-extrabold text-white leading-tight truncate">
+                      تيك توك | TikTok
+                    </span>
+                    <span class="text-[11.5px] font-medium text-slate-300/90 mt-0.5 truncate">
+                      أقصر الفيديوهات وأكثرها متعة
+                    </span>
+                    <span class="inline-flex items-center w-fit mt-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-white/10 text-slate-200 border border-white/15">
+                      تفاعل يومي
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center shrink-0 pl-0.5 text-[#00f2ea]">
+                  <svg class="arrow-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5" />
+                    <path d="m12 19-7-7 7-7" />
+                  </svg>
+                  <span class="text-[10.5px] font-semibold text-slate-300 group-hover:text-white mt-0.5">انتقال</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- بطاقة إنستغرام (Instagram) -->
+            <a
+              href="https://www.instagram.com/t5khalo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="reveal delay-6 glow-card-wrap card-instagram group block w-full"
+            >
+              <div class="glow-card-inner gap-2.5 text-right">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="platform-icon w-11 h-11 rounded-xl bg-gradient-to-tr from-[#facc15] via-[#ec4899] to-[#a855f7] shadow-[0_0_18px_rgba(236,72,153,0.45)] flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-[15.5px] font-extrabold text-white leading-tight truncate">
+                      إنستغرام | Instagram
+                    </span>
+                    <span class="text-[11.5px] font-medium text-slate-300/90 mt-0.5 truncate">
+                      خلف الكواليس والقصص اليومية
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center shrink-0 pl-0.5 text-[#facc15]">
+                  <svg class="arrow-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5" />
+                    <path d="m12 19-7-7 7-7" />
+                  </svg>
+                  <span class="text-[10.5px] font-semibold text-slate-300 group-hover:text-white mt-0.5">انتقال</span>
+                </div>
+              </div>
+            </a>
+
+          </nav>
+        </div>
+
+        <!-- 3. تذييل الصفحة -->
+        <footer class="reveal delay-7 mt-7 text-[11.5px] font-medium text-slate-400">
+          © تخيّل لو — جميع الحقوق محفوظة
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
